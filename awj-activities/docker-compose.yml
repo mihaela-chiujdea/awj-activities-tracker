@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: awj_postgres
+    environment:
+      POSTGRES_DB: awj_activities
+      POSTGRES_USER: awj
+      POSTGRES_PASSWORD: awjpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - awj_pgdata:/var/lib/postgresql/data
+
+volumes:
+  awj_pgdata:

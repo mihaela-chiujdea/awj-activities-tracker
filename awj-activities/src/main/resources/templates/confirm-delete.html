@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ro" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Confirmă ștergerea</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body{
+            min-height:100vh;
+            background: linear-gradient(120deg, #ffd6e7, #c8f7ff);
+        }
+        .app-shell{
+            max-width: 860px;
+            margin: 56px auto;
+            background: rgba(255,255,255,0.88);
+            border-radius: 24px;
+            box-shadow: 0 18px 50px rgba(0,0,0,0.12);
+            padding: 28px;
+        }
+        .topbar{
+            display:flex;
+            align-items:flex-start;
+            justify-content:space-between;
+            gap:16px;
+        }
+        .subtitle{
+            font-size: 12px;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color:#6c757d;
+        }
+        .title{
+            font-size: 28px;
+            font-weight: 800;
+            margin: 2px 0 0 0;
+        }
+
+        .activity-card{
+            background:#fff;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .danger-box{
+            border-radius: 16px;
+            border: 1px solid rgba(220,53,69,.25);
+            background: rgba(220,53,69,.06);
+            padding: 14px 16px;
+        }
+
+        .kv{
+            display:grid;
+            grid-template-columns: 120px 1fr;
+            gap: 8px 14px;
+            align-items: start;
+        }
+        .k{ color:#64748b; font-weight: 700; }
+        .v{ color:#0f172a; }
+
+        .status-chip{
+            font-size: 12px;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-weight: 800;
+            display:inline-flex;
+            align-items:center;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .btn-pill{
+            border-radius: 999px;
+            padding: 10px 16px;
+            font-weight: 700;
+        }
+
+        .lift{
+            transition: transform .12s ease-out, box-shadow .12s ease-out;
+        }
+        .lift:hover{
+            transform: translateY(-1px);
+            box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+        }
+
+        .muted{ color:#6c757d; }
+
+        @media (max-width: 576px){
+            .kv{ grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app-shell">
+    <div class="topbar">
+        <div>
+            <div class="subtitle">AWJ ACTIVITIES</div>
+            <h1 class="title">Confirmă ștergerea</h1>
+            <div class="muted mt-1">Ștergerea este permanentă. Activitatea nu mai poate fi recuperată.</div>
+        </div>
+
+        <a href="/activities" class="btn btn-outline-secondary btn-pill lift">
+            ← Înapoi
+        </a>
+    </div>
+
+    <div class="danger-box mt-4">
+        <div class="fw-bold" style="color:#b42318;">Atenție</div>
+        <div class="muted">Ești pe cale să ștergi activitatea de mai jos.</div>
+    </div>
+
+    <div class="activity-card mt-3">
+        <div class="d-flex align-items-start justify-content-between gap-3">
+            <div>
+                <div class="fw-bold fs-5" th:text="${activity.title}">Titlu activitate</div>
+                <div class="muted mt-1" th:text="${activity.description}">Descriere activitate</div>
+            </div>
+            <div class="text-end">
+                <div class="muted small">ID</div>
+                <div class="fw-bold" th:text="${activity.id}">1</div>
+            </div>
+        </div>
+
+        <hr class="my-3">
+
+        <div class="kv">
+            <div class="k">Status</div>
+            <div class="v">
+                <span class="status-chip"
+                      th:classappend="${activity.status}=='PLANIFICATA' ? ' status-planificata' :
+                                      (${activity.status}=='IN_DESFASURARE' ? ' status-in-desfasurare' :
+                                      (${activity.status}=='FINALIZATA' ? ' status-finalizata' : ''))"
+                      th:text="${activity.status}">
+                    PLANIFICATA
+                </span>
+            </div>
+
+            <div class="k">Deadline</div>
+            <div class="v" th:text="${activity.dueDate != null ? activity.dueDate : 'fără deadline'}">fără deadline</div>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+        <a href="/activities" class="btn btn-outline-secondary btn-pill lift">
+            Nu, du-mă înapoi
+        </a>
+
+        <form th:action="@{'/activities/delete/' + ${activity.id}}" method="post" class="m-0">
+            <button type="submit" class="btn btn-danger btn-pill lift">
+                Da, șterge definitiv
+            </button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

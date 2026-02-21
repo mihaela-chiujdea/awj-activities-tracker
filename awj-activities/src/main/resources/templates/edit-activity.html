@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Editează activitate</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        body { min-height: 100vh; background: linear-gradient(120deg, #ffd6e7, #c8f7ff); font-family: 'Segoe UI', sans-serif; }
+        .shell { max-width: 720px; margin: 56px auto; background: rgba(255,255,255,0.88); backdrop-filter: blur(10px); border-radius: 24px; box-shadow: 0 18px 50px rgba(0,0,0,0.12); padding: 26px; }
+        .brand { font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; color: #6c757d; }
+        .page-title { font-size: 28px; font-weight: 900; color: #1e293b; }
+        .card-soft { background: #fff; border-radius: 18px; border: 1px solid rgba(255,255,255,0.6); box-shadow: 0 10px 24px rgba(0,0,0,0.05); }
+        .form-control { border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); padding: 10px 15px; }
+        .btn-pill { border-radius: 999px; padding: 10px 24px; font-weight: 700; }
+        .input-group-text { border-radius: 12px 0 0 12px; background: #fff; border-right: none; color: #64748b; }
+        .form-with-icon { border-left: none; border-radius: 0 12px 12px 0 !important; }
+    </style>
+</head>
+
+<body>
+<div class="shell">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+        <div>
+            <div class="brand">AWJ ACTIVITIES</div>
+            <div class="page-title">Editează activitate</div>
+            <div class="text-muted small mt-1">Schimbă planul din mers!</div>
+        </div>
+        <a href="/activities" class="btn btn-outline-dark btn-pill px-3"><i class="bi bi-x-lg me-2"></i>Închide</a>
+    </div>
+
+    <div class="card card-soft">
+        <div class="card-body p-4">
+            <form th:action="@{'/activities/edit/' + ${activity.id}}" th:object="${activity}" method="post" novalidate>
+                <div class="mb-3">
+                    <label class="form-label fw-bold small text-uppercase text-muted">Titlu</label>
+                    <input type="text" class="form-control" th:field="*{title}">
+                    <div class="text-danger small mt-1 fw-medium" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold small text-uppercase text-muted">Descriere</label>
+                    <textarea class="form-control" rows="3" th:field="*{description}"></textarea>
+                    <div class="text-danger small mt-1 fw-medium" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small text-uppercase text-muted">Deadline</label>
+                        <input type="date" class="form-control" th:field="*{dueDate}">
+                        <div class="text-danger small mt-1 fw-medium" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold small text-uppercase text-muted">Progres (%)</label>
+                        <input type="number" class="form-control" th:field="*{progress}" min="0" max="100">
+                        <div class="text-danger small mt-1 fw-medium" th:if="${#fields.hasErrors('progress')}" th:errors="*{progress}"></div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <label class="form-label fw-bold small text-uppercase text-muted">Tag-uri</label>
+                    <input type="text" class="form-control" th:field="*{tags}">
+                    <div class="text-danger small mt-2 fw-medium" th:if="${#fields.hasErrors('tags')}" th:errors="*{tags}"></div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                    <a href="/activities" class="btn btn-outline-secondary btn-pill px-4">Anulează</a>
+                    <button type="submit" class="btn btn-dark btn-pill px-4 shadow-sm">
+                        <i class="bi bi-arrow-repeat me-2"></i>Actualizează
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>
